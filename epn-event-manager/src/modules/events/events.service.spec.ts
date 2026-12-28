@@ -158,7 +158,9 @@ describe('EventsService', () => {
     });
 
     it('lanza InternalServerErrorException cuando falla la persistencia en SQLite', async () => {
-      createRepo.save.mockRejectedValueOnce(new Error('SQLite disk I/O lock error'));
+      createRepo.save.mockRejectedValueOnce(
+        new Error('SQLite disk I/O lock error'),
+      );
       await expect(
         service.registerEvent({ ...baseDto, action: 'CREATE' }),
       ).rejects.toThrow(InternalServerErrorException);
@@ -173,14 +175,18 @@ describe('EventsService', () => {
     });
 
     it('lanza BadRequestException si source esta vacio, excede 64 chars o contiene caracteres invalidos', async () => {
-      await expect(service.findBySource('')).rejects.toThrow(BadRequestException);
-      await expect(service.findBySource('   ')).rejects.toThrow(BadRequestException);
+      await expect(service.findBySource('')).rejects.toThrow(
+        BadRequestException,
+      );
+      await expect(service.findBySource('   ')).rejects.toThrow(
+        BadRequestException,
+      );
       await expect(service.findBySource('x'.repeat(65))).rejects.toThrow(
         BadRequestException,
       );
-      await expect(service.findBySource('crud; DROP TABLE events;')).rejects.toThrow(
-        BadRequestException,
-      );
+      await expect(
+        service.findBySource('crud; DROP TABLE events;'),
+      ).rejects.toThrow(BadRequestException);
     });
 
     it('sanitiza parametro entity eliminando espacios y realizando busqueda', async () => {
@@ -192,8 +198,12 @@ describe('EventsService', () => {
     });
 
     it('lanza BadRequestException si entity esta vacio, excede 64 chars o contiene caracteres invalidos', async () => {
-      await expect(service.findByEntity('')).rejects.toThrow(BadRequestException);
-      await expect(service.findByEntity('   ')).rejects.toThrow(BadRequestException);
+      await expect(service.findByEntity('')).rejects.toThrow(
+        BadRequestException,
+      );
+      await expect(service.findByEntity('   ')).rejects.toThrow(
+        BadRequestException,
+      );
       await expect(service.findByEntity('e'.repeat(65))).rejects.toThrow(
         BadRequestException,
       );

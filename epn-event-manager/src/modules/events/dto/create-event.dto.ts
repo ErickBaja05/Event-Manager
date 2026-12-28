@@ -20,9 +20,10 @@ export class CreateEventDto {
   @MaxLength(64, { message: 'entity no puede exceder 64 caracteres' })
   entity: string;
 
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.trim().toUpperCase() : value,
-  )
+  @Transform(({ value }) => {
+    const entrada: unknown = value;
+    return typeof entrada === 'string' ? entrada.trim().toUpperCase() : entrada;
+  })
   @IsString({ message: 'action debe ser una cadena de texto' })
   @IsNotEmpty({ message: 'action no puede estar vacio' })
   @IsIn(['CREATE', 'UPDATE', 'DELETE', 'QUERY'], {
