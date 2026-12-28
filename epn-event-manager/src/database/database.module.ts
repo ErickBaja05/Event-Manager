@@ -9,7 +9,7 @@ import { QueryEventEntity } from './entities/query-event.entity';
   imports: [
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
-      database: 'db/events.sqlite',
+      database: process.env.EVENT_MANAGER_DB_PATH || 'db/events.sqlite',
       entities: [
         CreateEventEntity,
         UpdateEventEntity,
